@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>EasyAI</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #1a1a1a;
+    }
+
+    #chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    .msg {
+      margin: 5px 0;
+      padding: 8px;
+      border-radius: 8px;
+      max-width: 80%;
+    }
+
+    .user {
+      background: #333;
+      align-self: flex-end;
+      text-align: right;
+    }
+
+    .ai {
+      background: #222;
+      align-self: flex-start;
+      text-align: left;
+    }
+
+    .input-area {
+      display: flex;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      font-size: 14px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      padding: 10px;
+      border: none;
+      background: #444;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #666;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div id="chat"></div>
+
+    <div class="input-area">
+      <input id="input" placeholder="Tulis pesan..." onkeydown="if(event.key==='Enter') kirim()" />
+      <button onclick="kirim()">Kirim</button>
+    </div>
+  </div>
+
+  <script>
+    function balasAI(pesan) {
+      pesan = pesan.toLowerCase();
+
+      if (pesan.includes("halo") || pesan.includes("hai")) {
+        return "Halo juga 🔥";
+      }
+
+      if (pesan.includes("siapa kamu")) {
+        return "Aku EasyAI versi GitHub 😼";
+      }
+
+      if (pesan.includes("galau")) {
+        return "Move on itu proses, bukan tombol delete 😌";
+      }
+
+      return "Aku masih belajar... coba tanya yang lain 😅";
+    }
+
+    function kirim() {
+      let input = document.getElementById("input");
+      let chat = document.getElementById("chat");
+
+      if (input.value.trim() === "") return;
+
+      let userMsg = document.createElement("div");
+      userMsg.className = "msg user";
+      userMsg.textContent = "🧑 " + input.value;
+      chat.appendChild(userMsg);
+
+      let aiMsg = document.createElement("div");
+      aiMsg.className = "msg ai";
+      aiMsg.textContent = "🤖 " + balasAI(input.value);
+      chat.appendChild(aiMsg);
+
+      chat.scrollTop = chat.scrollHeight;
+      input.value = "";
+    }
+  </script>
+</body>
+  </html>
